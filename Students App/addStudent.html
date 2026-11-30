@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+
+</head>
+
+<body>
+    <div class="container mt-3">
+        <h2>Add Student</h2>
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Student Name</label>
+            <input type="text" class="form-control" id="name">
+        </div>
+        <div class="mb-3">
+            <label for="age" class="form-label">Student Age</label>
+            <input type="number" class="form-control" id="age">
+        </div>
+        <div class="mb-3">
+            <label for="contact" class="form-label">Student Contact</label>
+            <input type="text" class="form-control" id="contact">
+        </div>
+        <div class="mb-3">
+            <label for="course" class="form-label">Student Course</label>
+            <input type="text" class="form-control" id="course">
+        </div>
+
+        <button class="btn-solid theme-dark" onclick="addStudent()">Add</button>
+
+    </div>
+
+    <script>
+
+        function addStudent() {
+
+            let student = {
+                studentId: 0,
+                studentName: document.getElementById("name").value,
+                studentAge: document.getElementById("age").value,
+                studentContact: document.getElementById("contact").value,
+                studentCourse: document.getElementById("course").value
+            }
+
+            console.log(student);
+
+            fetch(
+                "https://localhost:7075/api/Students",
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(student)
+                }
+            )
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data)
+                    window.location.href = "index.html"
+                }).catch(
+                    (err) => {
+                        console.log(err);
+                    }
+                )
+        }
+
+
+    </script>
+
+
+</body>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+    crossorigin="anonymous"></script>
+
+</html>
